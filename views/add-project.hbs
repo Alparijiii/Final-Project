@@ -1,0 +1,22 @@
+<main class="main-container simple-center">
+  <section class="add-project-section">
+    <h2>Add New Project</h2>
+
+<form action="/add-project" method="POST" enctype="multipart/form-data" class="form-add">
+  <label>Project Name</label>
+  <input type="text" name="name" required />
+
+  <label>Description</label>
+  <textarea name="description" rows="4" required></textarea>
+
+  <label>Technologies (comma separated)</label>
+  <input type="text" name="technologies" required />
+
+  <label>Upload Image</label>
+  <input type="file" name="image" accept="image/*" required />
+
+  <button class="btn primary" type="submit">Submit</button>
+</form>
+
+  </section>
+</main>

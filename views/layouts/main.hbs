@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fikri's Portfolio</title>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+    {{> navbar}}
+
+    {{{body}}}
+
+    {{> footer}}
+    </div>
+    <script>
+      if (window.feather) {
+        feather.replace();
+      }
+    </script>
+    <script>
+      (function () {
+        document.addEventListener("DOMContentLoaded", function () {
+          const grid = document.querySelector(".project-grid");
+          if (!grid) return;
+          const cards = Array.from(grid.children).filter((n) =>
+            n.classList.contains("project-card")
+          );
+          if (cards.length === 1) {
+            grid.classList.add("one-card");
+          }
+          if (cards.length > 1 && cards.length % 2 === 1) {
+            const last = cards[cards.length - 1];
+            last.classList.add("full-row");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

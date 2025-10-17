@@ -1,0 +1,83 @@
+<main class="main-container">
+  <section id="about" class="about-section">
+    <div class="about-row">
+      <div class="about-photo">
+        <img src="/assets/fikri.jpg" alt="Muhammad Fikri Alfarizi" />
+      </div>
+
+      <div class="about-content">
+        <p style="font-size: 26px;">Hi, I'm Fikri</p>
+        <p class="about-desc">
+          I'm Muhammad Fikri Alfarizi, an Information Systems student passionate about web development and backend engineering. I enjoy turning ideas into reliable, scalable digital products using clean and efficient code. My focus is on building systems that not only work well but are also easy to maintain and expand. I’m constantly exploring new technologies and backend design patterns to sharpen my skills and deliver better solutions with every project.
+        </p>
+
+        <p class="about-info"><strong>Location:</strong> <span class="muted">Tangerang City</span></p>
+        <p class="about-info"><strong>Status:</strong> <span class="muted">Available for new projects</span></p>
+
+        <div class="about-buttons">
+          <a href="#contact" class="btn-green">Contact Me</a>
+          <a href="/assets/cv.pdf" class="btn-dark" download>Download CV</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="tech" class="tech-section">
+    <h2>Tech Stack</h2>
+    <div class="tech-row">
+      <div class="tech-item">
+        <img src="/assets/html.svg" alt="HTML" />
+        <span>HTML</span>
+      </div>
+      <div class="tech-item">
+        <img src="/assets/css.svg" alt="CSS" />
+        <span>CSS</span>
+      </div>
+      <div class="tech-item">
+        <img src="/assets/js.svg" alt="JavaScript" />
+        <span>JavaScript</span>
+      </div>
+      <div class="tech-item">
+        <img src="/assets/postgresql.svg" alt="PostgreSQL" />
+        <span>PostgreSQL</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work-section">
+    <h2>Work Experience</h2>
+    <h3 class="muted">PT Acryl Textile Mills</h3>
+    <p>- Preparing materials related to the production process.</p> 
+    <p>- Operating production machines, including starting, running, monitoring, and shutting them down.</p>
+    <p>- Implementing the company’s established production policies and plans.</p>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <div class="projects-header">
+      <h2>My Projects</h2>
+      {{#if isAdmin}}
+        <a class="btn outline" href="/add-project">+ Add New Project</a>
+      {{/if}}
+    </div>
+
+    <div class="project-grid">
+      {{#each projects}}
+        <div class="project-card">
+          <div class="project-img">
+            <img src="{{this.image}}" alt="{{this.name}}" />
+          </div>
+          <h3>{{this.name}}</h3>
+          <p class="proj-desc">{{this.description}}</p>
+          <p class="proj-tech"><strong>Tech:</strong> {{this.technologies}}</p>
+
+          {{#if ../isAdmin}}
+            <form action="/delete-project/{{this.id}}" method="POST" onsubmit="return confirm('Delete this project?');">
+              <button class="btn danger" type="submit">Delete</button>
+            </form>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </section>
+</main>

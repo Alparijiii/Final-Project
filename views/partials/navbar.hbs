@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <a href="/">Fikri<span>Dev</span></a>
+    </div>
+
+    <div class="nav-right">
+      <ul class="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#tech">Tech Stack</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-btn btn-green">Contact Me</button>
+        {{#if isAdmin}}
+          <a href="/logout" class="btn-logout">Logout</a>
+        {{else}}
+          <a href="/login" class="btn-login">Login</a>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</nav>
